@@ -1,0 +1,537 @@
+2026-06-21 15:08:53,800 - INFO - Iniciando coleta.py
+2026-06-21 15:09:03,067 - INFO - Iniciando o processo de coleta de dados
+2026-06-21 15:09:03,075 - INFO - Conexão com o banco de dados {caminho_banco} estabelecida
+2026-06-21 15:09:03,076 - INFO - Carregando dados do arquivo data\olist_customers_dataset.csv
+2026-06-21 15:09:03,834 - INFO - Dados carregados com sucesso na tabela clientes, total de 99441 registros
+2026-06-21 15:09:03,840 - INFO - Carregando dados do arquivo data\olist_orders_dataset.csv
+2026-06-21 15:09:05,164 - INFO - Dados carregados com sucesso na tabela pedidos, total de 99441 registros
+2026-06-21 15:09:05,174 - INFO - Carregando dados do arquivo data\olist_order_items_dataset.csv
+2026-06-21 15:09:06,215 - INFO - Dados carregados com sucesso na tabela itens_pedido, total de 112650 registros
+2026-06-21 15:09:06,220 - INFO - Carregando dados do arquivo data\olist_products_dataset.csv
+2026-06-21 15:09:06,467 - INFO - Dados carregados com sucesso na tabela produtos, total de 32951 registros
+2026-06-21 15:09:06,468 - INFO - Carregando dados do arquivo data\olist_sellers_dataset.csv
+2026-06-21 15:09:06,523 - INFO - Dados carregados com sucesso na tabela vendedores, total de 3095 registros
+2026-06-21 15:09:06,524 - INFO - Carregando dados do arquivo data\olist_order_payments_dataset.csv
+2026-06-21 15:09:07,033 - INFO - Dados carregados com sucesso na tabela pagamentos, total de 103886 registros
+2026-06-21 15:09:07,035 - INFO - Carregando dados do arquivo data\olist_order_reviews_dataset.csv
+2026-06-21 15:09:08,265 - INFO - Dados carregados com sucesso na tabela avaliacoes, total de 99224 registros
+2026-06-21 15:09:08,274 - INFO - Carregando dados do arquivo data\product_category_name_translation.csv
+2026-06-21 15:09:08,311 - INFO - Dados carregados com sucesso na tabela categorias_traducao, total de 71 registros
+2026-06-21 15:09:08,879 - INFO - API IBGE: 27 estados carregados
+2026-06-21 15:09:09,123 - INFO - Processo de coleta de dados concluído com sucesso
+2026-06-21 15:09:09,273 - INFO - coleta.py concluída
+2026-06-21 15:09:09,274 - INFO - Iniciando limpeza.py
+2026-06-21 15:09:09,943 - INFO - Etapa 2 iniciada: limpeza e preparação dos dados
+2026-06-21 15:09:12,296 - INFO - DataFrame carregado: 103887 linhas, 13 colunas
+2026-06-21 15:09:12,398 - INFO - Passo 1: tratando valores nulos
+2026-06-21 15:09:12,422 - INFO -   payment_installments: nulos preenchidos com mediana (1.00)
+2026-06-21 15:09:12,424 - INFO -   payment_value: nulos preenchidos com mediana (100.00)
+2026-06-21 15:09:12,436 - INFO - Tratamento dos tipos de dados
+2026-06-21 15:09:12,746 - INFO - Tipos convertidos: datas \u2192 datetime, categorias \u2192 category
+2026-06-21 15:09:12,746 - INFO - Tratamento das features derivadas
+2026-06-21 15:09:12,765 - INFO - Features criadas: dias_para_entrega, dias_atraso, atrasou, pagamento_normalizado, pagamento_log
+2026-06-21 15:09:12,791 - INFO - Taxa de atraso: 6.5%
+2026-06-21 15:09:13,962 - INFO - Tabela "pedidos_limpos" salva: 103887 linhas
+2026-06-21 15:09:13,963 - INFO - Etapa 2 concluída com sucesso
+2026-06-21 15:09:14,065 - INFO - limpeza.py concluída
+2026-06-21 15:09:14,065 - INFO - Iniciando eda.py
+2026-06-21 15:09:27,607 - INFO - Etapa 3 iniciada: análise exploratória de dados
+2026-06-21 15:09:28,144 - INFO - Dados carregados para EDA: (103887, 18)
+2026-06-21 15:09:28,233 - INFO - Gerando gráfico 1: boxplot de atraso por estado
+2026-06-21 15:09:30,127 - INFO - Gerando gráfico 2: ticket médio por categoria
+2026-06-21 15:09:30,863 - INFO - Gerando gráfico 3: atraso vs avaliação
+2026-06-21 15:09:31,257 - INFO - Gerando gráfico 4: heatmap de correlação
+2026-06-21 15:09:31,556 - INFO - Gerando gráfico 5: evolução mensal (Plotly)
+2026-06-21 15:09:35,621 - INFO - Etapa 3 concluída com sucesso
+2026-06-21 15:09:36,127 - INFO - eda.py concluída
+2026-06-21 15:09:36,128 - INFO - Iniciando modelos.py
+2026-06-21 15:09:44,219 - INFO - Etapa 4 iniciada: modelagem
+2026-06-21 15:09:44,762 - INFO - Dados carregados para modelagem: (100755, 18)
+2026-06-21 15:09:44,762 - INFO - Modelo 1: classificação de atraso (RandomForest + XGBoost)
+2026-06-21 15:09:46,956 - INFO - SMOTE aplicado: 80604 \u2192 150348 amostras de treino
+2026-06-21 15:09:50,050 - INFO - RandomForest ROC AUC: 0.6117
+2026-06-21 15:09:50,735 - INFO - XGBoost ROC AUC: 0.5539
+2026-06-21 15:09:50,998 - INFO - Melhor modelo de classificação: RandomForest
+2026-06-21 15:09:51,005 - INFO - Modelo 2: regressão linear do valor de pagamento
+2026-06-21 15:09:51,178 - INFO - Regressão — MAE: 97.63, RMSE: 216.64, R²: 0.1072
+2026-06-21 15:09:51,393 - INFO - Etapa 4 concluída com sucesso
+2026-06-21 15:09:51,738 - INFO - modelos.py concluída
+2026-06-21 15:09:51,739 - INFO - Iniciando avaliacao.py
+2026-06-21 15:09:53,568 - INFO - Etapa 5 iniciada: avaliação dos modelos
+2026-06-21 15:09:54,114 - INFO - Avaliando modelo de classificação
+2026-06-21 15:09:54,961 - INFO - Avaliação classificação — AUC: 0.6117
+2026-06-21 15:09:54,962 - INFO - Avaliando modelo de regressão
+2026-06-21 15:09:55,233 - INFO - Avaliação regressão — MAE: 97.63, R²: 0.1072
+2026-06-21 15:09:55,234 - INFO - Etapa 5 concluída com sucesso
+2026-06-21 15:09:55,575 - INFO - avaliacao.py concluída
+2026-06-21 15:09:55,575 - INFO - Iniciando relatorio.py
+2026-06-21 15:09:56,063 - INFO - Etapa 6 iniciada: geração do relatório final
+2026-06-21 15:09:56,672 - INFO - Relatório salvo em output\relatorio_final.csv
+2026-06-21 15:09:56,684 - INFO - Etapa 6 concluída com sucesso
+2026-06-21 15:09:56,837 - INFO - relatorio.py concluída
+2026-06-22 18:53:01,828 - INFO - Iniciando coleta.py
+2026-06-22 18:53:11,868 - INFO - Iniciando o processo de coleta de dados
+2026-06-22 18:53:11,876 - INFO - Conexão com o banco de dados {caminho_banco} estabelecida
+2026-06-22 18:53:11,877 - INFO - Carregando dados do arquivo data\olist_customers_dataset.csv
+2026-06-22 18:53:12,020 - ERROR - coleta.py falhou com código 1
+2026-06-22 18:54:09,984 - INFO - Iniciando coleta.py
+2026-06-22 18:54:10,740 - INFO - Iniciando o processo de coleta de dados
+2026-06-22 18:54:10,740 - INFO - Conexão com o banco de dados {caminho_banco} estabelecida
+2026-06-22 18:54:10,741 - INFO - Carregando dados do arquivo data\olist_customers_dataset.csv
+2026-06-22 18:54:11,171 - INFO - Dados carregados com sucesso na tabela clientes, total de 99441 registros
+2026-06-22 18:54:11,176 - INFO - Carregando dados do arquivo data\olist_orders_dataset.csv
+2026-06-22 18:54:11,794 - INFO - Dados carregados com sucesso na tabela pedidos, total de 99441 registros
+2026-06-22 18:54:11,803 - INFO - Carregando dados do arquivo data\olist_order_items_dataset.csv
+2026-06-22 18:54:12,276 - INFO - Dados carregados com sucesso na tabela itens_pedido, total de 112650 registros
+2026-06-22 18:54:12,280 - INFO - Carregando dados do arquivo data\olist_products_dataset.csv
+2026-06-22 18:54:12,421 - INFO - Dados carregados com sucesso na tabela produtos, total de 32951 registros
+2026-06-22 18:54:12,422 - INFO - Carregando dados do arquivo data\olist_sellers_dataset.csv
+2026-06-22 18:54:12,458 - INFO - Dados carregados com sucesso na tabela vendedores, total de 3095 registros
+2026-06-22 18:54:12,458 - INFO - Carregando dados do arquivo data\olist_order_payments_dataset.csv
+2026-06-22 18:54:12,730 - INFO - Dados carregados com sucesso na tabela pagamentos, total de 103886 registros
+2026-06-22 18:54:12,732 - INFO - Carregando dados do arquivo data\olist_order_reviews_dataset.csv
+2026-06-22 18:54:13,295 - INFO - Dados carregados com sucesso na tabela avaliacoes, total de 99224 registros
+2026-06-22 18:54:13,303 - INFO - Carregando dados do arquivo data\product_category_name_translation.csv
+2026-06-22 18:54:13,400 - ERROR - coleta.py falhou com código 1
+2026-06-22 18:54:46,953 - INFO - Iniciando coleta.py
+2026-06-22 18:54:47,686 - INFO - Iniciando o processo de coleta de dados
+2026-06-22 18:54:47,687 - INFO - Conexão com o banco de dados {caminho_banco} estabelecida
+2026-06-22 18:54:47,687 - INFO - Carregando dados do arquivo data\olist_customers_dataset.csv
+2026-06-22 18:54:48,055 - INFO - Dados carregados com sucesso na tabela clientes, total de 99441 registros
+2026-06-22 18:54:48,059 - INFO - Carregando dados do arquivo data\olist_orders_dataset.csv
+2026-06-22 18:54:48,668 - INFO - Dados carregados com sucesso na tabela pedidos, total de 99441 registros
+2026-06-22 18:54:48,677 - INFO - Carregando dados do arquivo data\olist_order_items_dataset.csv
+2026-06-22 18:54:49,152 - INFO - Dados carregados com sucesso na tabela itens_pedido, total de 112650 registros
+2026-06-22 18:54:49,157 - INFO - Carregando dados do arquivo data\olist_products_dataset.csv
+2026-06-22 18:54:49,307 - INFO - Dados carregados com sucesso na tabela produtos, total de 32951 registros
+2026-06-22 18:54:49,309 - INFO - Carregando dados do arquivo data\olist_sellers_dataset.csv
+2026-06-22 18:54:49,353 - INFO - Dados carregados com sucesso na tabela vendedores, total de 3095 registros
+2026-06-22 18:54:49,353 - INFO - Carregando dados do arquivo data\olist_order_payments_dataset.csv
+2026-06-22 18:54:49,647 - INFO - Dados carregados com sucesso na tabela pagamentos, total de 103886 registros
+2026-06-22 18:54:49,649 - INFO - Carregando dados do arquivo data\olist_order_reviews_dataset.csv
+2026-06-22 18:54:50,226 - INFO - Dados carregados com sucesso na tabela avaliacoes, total de 99224 registros
+2026-06-22 18:54:50,235 - INFO - Carregando dados do arquivo data\product_category_name_translation.csv
+2026-06-22 18:54:50,258 - INFO - Dados carregados com sucesso na tabela categorias_traducao, total de 71 registros
+2026-06-22 18:54:50,783 - INFO - API IBGE: 27 estados carregados
+2026-06-22 18:54:50,836 - INFO - Processo de coleta de dados concluído com sucesso
+2026-06-22 18:54:50,926 - INFO - coleta.py concluída
+2026-06-22 18:54:50,927 - INFO - Iniciando limpeza.py
+2026-06-22 18:54:51,404 - INFO - Etapa 2 iniciada: limpeza e preparação dos dados
+2026-06-22 18:54:53,511 - INFO - DataFrame carregado: 103887 linhas, 13 colunas
+2026-06-22 18:54:53,591 - INFO - Passo 1: tratando valores nulos
+2026-06-22 18:54:53,596 - INFO -   payment_installments: nulos preenchidos com mediana (1.00)
+2026-06-22 18:54:53,599 - INFO -   payment_value: nulos preenchidos com mediana (100.00)
+2026-06-22 18:54:53,611 - INFO - Tratamento dos tipos de dados
+2026-06-22 18:54:53,881 - INFO - Tipos convertidos: datas \u2192 datetime, categorias \u2192 category
+2026-06-22 18:54:53,881 - INFO - Tratamento das features derivadas
+2026-06-22 18:54:53,892 - INFO - Features criadas: dias_para_entrega, dias_atraso, atrasou, pagamento_normalizado, pagamento_log
+2026-06-22 18:54:53,914 - INFO - Taxa de atraso: 6.5%
+2026-06-22 18:54:55,073 - INFO - Tabela "pedidos_limpos" salva: 103887 linhas
+2026-06-22 18:54:55,075 - INFO - Etapa 2 concluída com sucesso
+2026-06-22 18:54:55,183 - INFO - limpeza.py concluída
+2026-06-22 18:54:55,184 - INFO - Iniciando eda.py
+2026-06-22 18:55:08,288 - INFO - Etapa 3 iniciada: análise exploratória de dados
+2026-06-22 18:55:08,855 - INFO - Dados carregados para EDA: (103887, 18)
+2026-06-22 18:55:08,963 - INFO - Gerando gráfico 1: boxplot de atraso por estado
+2026-06-22 18:55:10,600 - INFO - Gerando gráfico 2: ticket médio por categoria
+2026-06-22 18:55:11,408 - INFO - Gerando gráfico 3: atraso vs avaliação
+2026-06-22 18:55:11,881 - INFO - Gerando gráfico 4: heatmap de correlação
+2026-06-22 18:55:12,247 - INFO - Gerando gráfico 5: evolução mensal (Plotly)
+2026-06-22 18:55:16,305 - INFO - Etapa 3 concluída com sucesso
+2026-06-22 18:55:16,779 - INFO - eda.py concluída
+2026-06-22 18:55:16,779 - INFO - Iniciando modelos.py
+2026-06-22 18:55:24,424 - INFO - Etapa 4 iniciada: modelagem
+2026-06-22 18:55:24,973 - INFO - Dados carregados para modelagem: (100755, 18)
+2026-06-22 18:55:24,973 - INFO - Modelo 1: classificação de atraso (RandomForest + XGBoost)
+2026-06-22 18:55:27,119 - INFO - SMOTE aplicado: 80604 \u2192 150348 amostras de treino
+2026-06-22 18:55:30,264 - INFO - RandomForest ROC AUC: 0.6117
+2026-06-22 18:55:30,801 - INFO - XGBoost ROC AUC: 0.5539
+2026-06-22 18:55:31,061 - INFO - Melhor modelo de classificação: RandomForest
+2026-06-22 18:55:31,067 - INFO - Modelo 2: regressão linear do valor de pagamento
+2026-06-22 18:55:31,241 - INFO - Regressão — MAE: 97.63, RMSE: 216.64, R²: 0.1072
+2026-06-22 18:55:31,461 - INFO - Etapa 4 concluída com sucesso
+2026-06-22 18:55:31,805 - INFO - modelos.py concluída
+2026-06-22 18:55:31,806 - INFO - Iniciando avaliacao.py
+2026-06-22 18:55:33,654 - INFO - Etapa 5 iniciada: avaliação dos modelos
+2026-06-22 18:55:34,218 - INFO - Avaliando modelo de classificação
+2026-06-22 18:55:35,042 - INFO - Avaliação classificação — AUC: 0.6117
+2026-06-22 18:55:35,043 - INFO - Avaliando modelo de regressão
+2026-06-22 18:55:35,308 - INFO - Avaliação regressão — MAE: 97.63, R²: 0.1072
+2026-06-22 18:55:35,309 - INFO - Etapa 5 concluída com sucesso
+2026-06-22 18:55:35,629 - INFO - avaliacao.py concluída
+2026-06-22 18:55:35,630 - INFO - Iniciando relatorio.py
+2026-06-22 18:55:36,120 - INFO - Etapa 6 iniciada: geração do relatório final
+2026-06-22 18:55:36,683 - INFO - Relatório salvo em output\relatorio_final.csv
+2026-06-22 18:55:36,706 - INFO - Etapa 6 concluída com sucesso
+2026-06-22 18:55:36,919 - INFO - relatorio.py concluída
+2026-06-22 19:58:06,395 - INFO - Iniciando coleta.py
+2026-06-22 19:58:07,458 - INFO - Iniciando o processo de coleta de dados
+2026-06-22 19:58:07,459 - INFO - Conexão com o banco de dados {caminho_banco} estabelecida
+2026-06-22 19:58:07,459 - INFO - Carregando dados do arquivo data\olist_customers_dataset.csv
+2026-06-22 19:58:07,835 - INFO - Dados carregados com sucesso na tabela clientes, total de 99441 registros
+2026-06-22 19:58:07,840 - INFO - Carregando dados do arquivo data\olist_orders_dataset.csv
+2026-06-22 19:58:08,558 - INFO - Dados carregados com sucesso na tabela pedidos, total de 99441 registros
+2026-06-22 19:58:08,571 - INFO - Carregando dados do arquivo data\olist_order_items_dataset.csv
+2026-06-22 19:58:09,135 - INFO - Dados carregados com sucesso na tabela itens_pedido, total de 112650 registros
+2026-06-22 19:58:09,140 - INFO - Carregando dados do arquivo data\olist_products_dataset.csv
+2026-06-22 19:58:09,311 - INFO - Dados carregados com sucesso na tabela produtos, total de 32951 registros
+2026-06-22 19:58:09,312 - INFO - Carregando dados do arquivo data\olist_sellers_dataset.csv
+2026-06-22 19:58:09,362 - INFO - Dados carregados com sucesso na tabela vendedores, total de 3095 registros
+2026-06-22 19:58:09,363 - INFO - Carregando dados do arquivo data\olist_order_payments_dataset.csv
+2026-06-22 19:58:09,680 - INFO - Dados carregados com sucesso na tabela pagamentos, total de 103886 registros
+2026-06-22 19:58:09,683 - INFO - Carregando dados do arquivo data\olist_order_reviews_dataset.csv
+2026-06-22 19:58:10,324 - INFO - Dados carregados com sucesso na tabela avaliacoes, total de 99224 registros
+2026-06-22 19:58:10,333 - INFO - Carregando dados do arquivo data\product_category_name_translation.csv
+2026-06-22 19:58:10,368 - INFO - Dados carregados com sucesso na tabela categorias_traducao, total de 71 registros
+2026-06-22 19:58:14,008 - INFO - API IBGE: 27 estados carregados
+2026-06-22 19:58:14,146 - INFO - Processo de coleta de dados concluído com sucesso
+2026-06-22 19:58:14,323 - INFO - coleta.py concluída
+2026-06-22 19:58:14,324 - INFO - Iniciando limpeza.py
+2026-06-22 19:58:15,193 - INFO - Etapa 2 iniciada: limpeza e preparação dos dados
+2026-06-22 19:58:18,154 - INFO - DataFrame carregado: 103887 linhas, 13 colunas
+2026-06-22 19:58:18,274 - INFO - Passo 1: tratando valores nulos
+2026-06-22 19:58:18,278 - INFO -   payment_installments: nulos preenchidos com mediana (1.00)
+2026-06-22 19:58:18,282 - INFO -   payment_value: nulos preenchidos com mediana (100.00)
+2026-06-22 19:58:18,299 - INFO - Tratamento dos tipos de dados
+2026-06-22 19:58:18,619 - INFO - Tipos convertidos: datas \u2192 datetime, categorias \u2192 category
+2026-06-22 19:58:18,619 - INFO - Tratamento das features derivadas
+2026-06-22 19:58:18,635 - INFO - Features criadas: dias_para_entrega, dias_atraso, atrasou, pagamento_normalizado, pagamento_log
+2026-06-22 19:58:18,662 - INFO - Taxa de atraso: 6.5%
+2026-06-22 19:58:22,296 - INFO - Tabela "pedidos_limpos" salva: 103887 linhas
+2026-06-22 19:58:22,297 - INFO - Etapa 2 concluída com sucesso
+2026-06-22 19:58:22,409 - INFO - limpeza.py concluída
+2026-06-22 19:58:22,410 - INFO - Iniciando eda.py
+2026-06-22 19:58:24,342 - INFO - Etapa 3 iniciada: análise exploratória de dados
+2026-06-22 19:58:24,810 - INFO - Dados carregados para EDA: (103887, 18)
+2026-06-22 19:58:24,891 - INFO - Gerando gráfico 1: boxplot de atraso por estado
+2026-06-22 19:58:25,362 - INFO - Gerando gráfico 2: ticket médio por categoria
+2026-06-22 19:58:26,004 - INFO - Gerando gráfico 3: atraso vs avaliação
+2026-06-22 19:58:26,373 - INFO - Gerando gráfico 4: heatmap de correlação
+2026-06-22 19:58:26,671 - INFO - Gerando gráfico 5: evolução mensal (Plotly)
+2026-06-22 19:58:28,255 - INFO - Etapa 3 concluída com sucesso
+2026-06-22 19:58:28,707 - INFO - eda.py concluída
+2026-06-22 19:58:28,708 - INFO - Iniciando modelos.py
+2026-06-22 19:58:30,930 - INFO - Etapa 4 iniciada: modelagem
+2026-06-22 19:58:31,514 - INFO - Dados carregados para modelagem: (100755, 18)
+2026-06-22 19:58:31,514 - INFO - Modelo 1: classificação de atraso (RandomForest + XGBoost)
+2026-06-22 19:58:33,355 - INFO - SMOTE aplicado: 80604 \u2192 150348 amostras de treino
+2026-06-22 19:58:37,035 - INFO - RandomForest ROC AUC: 0.6117
+2026-06-22 19:58:37,743 - INFO - XGBoost ROC AUC: 0.5539
+2026-06-22 19:58:38,082 - INFO - Melhor modelo de classificação: RandomForest
+2026-06-22 19:58:38,088 - INFO - Modelo 2: regressão linear do valor de pagamento
+2026-06-22 19:58:38,285 - INFO - Regressão — MAE: 97.63, RMSE: 216.64, R²: 0.1072
+2026-06-22 19:58:38,542 - INFO - Etapa 4 concluída com sucesso
+2026-06-22 19:58:38,987 - INFO - modelos.py concluída
+2026-06-22 19:58:38,987 - INFO - Iniciando avaliacao.py
+2026-06-22 19:58:41,070 - INFO - Etapa 5 iniciada: avaliação dos modelos
+2026-06-22 19:58:41,637 - INFO - Avaliando modelo de classificação
+2026-06-22 19:58:42,576 - INFO - Avaliação classificação — AUC: 0.6117
+2026-06-22 19:58:42,576 - INFO - Avaliando modelo de regressão
+2026-06-22 19:58:42,844 - INFO - Avaliação regressão — MAE: 97.63, R²: 0.1072
+2026-06-22 19:58:42,845 - INFO - Etapa 5 concluída com sucesso
+2026-06-22 19:58:43,184 - INFO - avaliacao.py concluída
+2026-06-22 19:58:43,184 - INFO - Iniciando relatorio.py
+2026-06-22 19:58:43,718 - INFO - Etapa 6 iniciada: geração do relatório final
+2026-06-22 19:58:44,318 - INFO - Relatório salvo em output\relatorio_final.csv
+2026-06-22 19:58:44,321 - INFO - Etapa 6 concluída com sucesso
+2026-06-22 19:58:44,488 - INFO - relatorio.py concluída
+2026-06-22 20:04:17,966 - INFO - Iniciando coleta.py
+2026-06-22 20:04:18,774 - INFO - Iniciando o processo de coleta de dados
+2026-06-22 20:04:18,774 - INFO - Conexão com o banco de dados {caminho_banco} estabelecida
+2026-06-22 20:04:18,775 - INFO - Carregando dados do arquivo data\olist_customers_dataset.csv
+2026-06-22 20:04:19,158 - INFO - Dados carregados com sucesso na tabela clientes, total de 99441 registros
+2026-06-22 20:04:19,162 - INFO - Carregando dados do arquivo data\olist_orders_dataset.csv
+2026-06-22 20:04:19,793 - INFO - Dados carregados com sucesso na tabela pedidos, total de 99441 registros
+2026-06-22 20:04:19,802 - INFO - Carregando dados do arquivo data\olist_order_items_dataset.csv
+2026-06-22 20:04:20,323 - INFO - Dados carregados com sucesso na tabela itens_pedido, total de 112650 registros
+2026-06-22 20:04:20,328 - INFO - Carregando dados do arquivo data\olist_products_dataset.csv
+2026-06-22 20:04:20,496 - INFO - Dados carregados com sucesso na tabela produtos, total de 32951 registros
+2026-06-22 20:04:20,497 - INFO - Carregando dados do arquivo data\olist_sellers_dataset.csv
+2026-06-22 20:04:20,546 - INFO - Dados carregados com sucesso na tabela vendedores, total de 3095 registros
+2026-06-22 20:04:20,546 - INFO - Carregando dados do arquivo data\olist_order_payments_dataset.csv
+2026-06-22 20:04:20,858 - INFO - Dados carregados com sucesso na tabela pagamentos, total de 103886 registros
+2026-06-22 20:04:20,861 - INFO - Carregando dados do arquivo data\olist_order_reviews_dataset.csv
+2026-06-22 20:04:21,472 - INFO - Dados carregados com sucesso na tabela avaliacoes, total de 99224 registros
+2026-06-22 20:04:21,482 - INFO - Carregando dados do arquivo data\product_category_name_translation.csv
+2026-06-22 20:04:21,526 - INFO - Dados carregados com sucesso na tabela categorias_traducao, total de 71 registros
+2026-06-22 20:04:21,967 - INFO - API IBGE: 27 estados carregados
+2026-06-22 20:04:22,043 - INFO - Processo de coleta de dados concluído com sucesso
+2026-06-22 20:04:22,139 - INFO - coleta.py concluída
+2026-06-22 20:04:22,140 - INFO - Iniciando limpeza.py
+2026-06-22 20:04:22,690 - INFO - Etapa 2 iniciada: limpeza e preparação dos dados
+2026-06-22 20:04:25,191 - INFO - DataFrame carregado: 103887 linhas, 13 colunas
+2026-06-22 20:04:25,294 - INFO - Passo 1: tratando valores nulos
+2026-06-22 20:04:25,298 - INFO -   payment_installments: nulos preenchidos com mediana (1.00)
+2026-06-22 20:04:25,300 - INFO -   payment_value: nulos preenchidos com mediana (100.00)
+2026-06-22 20:04:25,319 - INFO - Tratamento dos tipos de dados
+2026-06-22 20:04:25,632 - INFO - Tipos convertidos: datas \u2192 datetime, categorias \u2192 category
+2026-06-22 20:04:25,632 - INFO - Tratamento das features derivadas
+2026-06-22 20:04:25,645 - INFO - Features criadas: dias_para_entrega, dias_atraso, atrasou, pagamento_normalizado, pagamento_log
+2026-06-22 20:04:25,674 - INFO - Taxa de atraso: 6.5%
+2026-06-22 20:04:27,316 - INFO - Tabela "pedidos_limpos" salva: 103887 linhas
+2026-06-22 20:04:27,317 - INFO - Etapa 2 concluída com sucesso
+2026-06-22 20:04:27,482 - INFO - limpeza.py concluída
+2026-06-22 20:04:27,482 - INFO - Iniciando eda.py
+2026-06-22 20:04:29,970 - INFO - Etapa 3 iniciada: análise exploratória de dados
+2026-06-22 20:04:30,559 - INFO - Dados carregados para EDA: (103887, 18)
+2026-06-22 20:04:30,730 - INFO - Gerando gráfico 1: boxplot de atraso por estado
+2026-06-22 20:04:31,400 - INFO - Gerando gráfico 2: ticket médio por categoria
+2026-06-22 20:04:32,039 - INFO - Gerando gráfico 3: atraso vs avaliação
+2026-06-22 20:04:32,434 - INFO - Gerando gráfico 4: heatmap de correlação
+2026-06-22 20:04:32,741 - INFO - Gerando gráfico 5: evolução mensal (Plotly)
+2026-06-22 20:04:34,439 - INFO - Etapa 3 concluída com sucesso
+2026-06-22 20:04:34,895 - INFO - eda.py concluída
+2026-06-22 20:04:34,896 - INFO - Iniciando modelos.py
+2026-06-22 20:04:37,335 - INFO - Etapa 4 iniciada: modelagem
+2026-06-22 20:04:37,927 - INFO - Dados carregados para modelagem: (100755, 18)
+2026-06-22 20:04:37,927 - INFO - Modelo 1: classificação de atraso (RandomForest + XGBoost)
+2026-06-22 20:04:39,815 - INFO - SMOTE aplicado: 80604 \u2192 150348 amostras de treino
+2026-06-22 20:04:43,320 - INFO - RandomForest ROC AUC: 0.6117
+2026-06-22 20:04:43,902 - INFO - XGBoost ROC AUC: 0.5539
+2026-06-22 20:04:44,174 - INFO - Melhor modelo de classificação: RandomForest
+2026-06-22 20:04:44,180 - INFO - Modelo 2: regressão linear do valor de pagamento
+2026-06-22 20:04:44,382 - INFO - Regressão — MAE: 97.63, RMSE: 216.64, R²: 0.1072
+2026-06-22 20:04:44,693 - INFO - Etapa 4 concluída com sucesso
+2026-06-22 20:04:45,238 - INFO - modelos.py concluída
+2026-06-22 20:04:45,238 - INFO - Iniciando avaliacao.py
+2026-06-22 20:04:47,369 - INFO - Etapa 5 iniciada: avaliação dos modelos
+2026-06-22 20:04:47,921 - INFO - Avaliando modelo de classificação
+2026-06-22 20:04:48,784 - INFO - Avaliação classificação — AUC: 0.6117
+2026-06-22 20:04:48,784 - INFO - Avaliando modelo de regressão
+2026-06-22 20:04:49,064 - INFO - Avaliação regressão — MAE: 97.63, R²: 0.1072
+2026-06-22 20:04:49,065 - INFO - Etapa 5 concluída com sucesso
+2026-06-22 20:04:49,389 - INFO - avaliacao.py concluída
+2026-06-22 20:04:49,390 - INFO - Iniciando relatorio.py
+2026-06-22 20:04:49,886 - INFO - Etapa 6 iniciada: geração do relatório final
+2026-06-22 20:04:50,461 - INFO - Relatório salvo em output\relatorio_final.csv
+2026-06-22 20:04:50,465 - INFO - Etapa 6 concluída com sucesso
+2026-06-22 20:04:50,617 - INFO - relatorio.py concluída
+2026-06-22 20:10:32,367 - INFO - Etapa 3 iniciada: análise exploratória de dados
+2026-06-22 20:10:32,878 - INFO - Dados carregados para EDA: (103887, 18)
+2026-06-22 20:10:32,980 - INFO - Gerando gráfico 1: boxplot de atraso por estado
+2026-06-22 20:10:34,481 - INFO - Gerando gráfico 2: ticket médio por categoria
+2026-06-22 20:10:35,248 - INFO - Gerando gráfico 3: atraso vs avaliação
+2026-06-22 20:10:36,262 - INFO - Gerando gráfico 4: heatmap de correlação
+2026-06-22 20:10:36,657 - INFO - Gerando gráfico 5: evolução mensal (Plotly)
+2026-06-22 20:10:38,340 - INFO - Etapa 3 concluída com sucesso
+2026-06-22 20:10:40,425 - INFO - Iniciando coleta.py
+2026-06-22 20:10:41,262 - INFO - Iniciando o processo de coleta de dados
+2026-06-22 20:10:41,264 - INFO - Conexão com o banco de dados {caminho_banco} estabelecida
+2026-06-22 20:10:41,264 - INFO - Carregando dados do arquivo data\olist_customers_dataset.csv
+2026-06-22 20:10:41,704 - INFO - Dados carregados com sucesso na tabela clientes, total de 99441 registros
+2026-06-22 20:10:41,708 - INFO - Carregando dados do arquivo data\olist_orders_dataset.csv
+2026-06-22 20:10:42,338 - INFO - Dados carregados com sucesso na tabela pedidos, total de 99441 registros
+2026-06-22 20:10:42,349 - INFO - Carregando dados do arquivo data\olist_order_items_dataset.csv
+2026-06-22 20:10:42,901 - INFO - Dados carregados com sucesso na tabela itens_pedido, total de 112650 registros
+2026-06-22 20:10:42,907 - INFO - Carregando dados do arquivo data\olist_products_dataset.csv
+2026-06-22 20:10:43,097 - INFO - Dados carregados com sucesso na tabela produtos, total de 32951 registros
+2026-06-22 20:10:43,099 - INFO - Carregando dados do arquivo data\olist_sellers_dataset.csv
+2026-06-22 20:10:43,147 - INFO - Dados carregados com sucesso na tabela vendedores, total de 3095 registros
+2026-06-22 20:10:43,148 - INFO - Carregando dados do arquivo data\olist_order_payments_dataset.csv
+2026-06-22 20:10:43,461 - INFO - Dados carregados com sucesso na tabela pagamentos, total de 103886 registros
+2026-06-22 20:10:43,464 - INFO - Carregando dados do arquivo data\olist_order_reviews_dataset.csv
+2026-06-22 20:10:44,125 - INFO - Dados carregados com sucesso na tabela avaliacoes, total de 99224 registros
+2026-06-22 20:10:44,135 - INFO - Carregando dados do arquivo data\product_category_name_translation.csv
+2026-06-22 20:10:44,176 - INFO - Dados carregados com sucesso na tabela categorias_traducao, total de 71 registros
+2026-06-22 20:10:44,593 - INFO - API IBGE: 27 estados carregados
+2026-06-22 20:10:44,676 - INFO - Processo de coleta de dados concluído com sucesso
+2026-06-22 20:10:44,814 - INFO - coleta.py concluída
+2026-06-22 20:10:44,815 - INFO - Iniciando limpeza.py
+2026-06-22 20:10:45,600 - INFO - Etapa 2 iniciada: limpeza e preparação dos dados
+2026-06-22 20:10:47,920 - INFO - DataFrame carregado: 103887 linhas, 13 colunas
+2026-06-22 20:10:48,004 - INFO - Passo 1: tratando valores nulos
+2026-06-22 20:10:48,006 - INFO -   payment_installments: nulos preenchidos com mediana (1.00)
+2026-06-22 20:10:48,009 - INFO -   payment_value: nulos preenchidos com mediana (100.00)
+2026-06-22 20:10:48,025 - INFO - Tratamento dos tipos de dados
+2026-06-22 20:10:48,291 - INFO - Tipos convertidos: datas \u2192 datetime, categorias \u2192 category
+2026-06-22 20:10:48,291 - INFO - Tratamento das features derivadas
+2026-06-22 20:10:48,303 - INFO - Features criadas: dias_para_entrega, dias_atraso, atrasou, pagamento_normalizado, pagamento_log
+2026-06-22 20:10:48,327 - INFO - Taxa de atraso: 6.5%
+2026-06-22 20:10:49,533 - INFO - Tabela "pedidos_limpos" salva: 103887 linhas
+2026-06-22 20:10:49,534 - INFO - Etapa 2 concluída com sucesso
+2026-06-22 20:10:49,689 - INFO - limpeza.py concluída
+2026-06-22 20:10:49,689 - INFO - Iniciando eda.py
+2026-06-22 20:10:51,616 - INFO - Etapa 3 iniciada: análise exploratória de dados
+2026-06-22 20:10:52,081 - INFO - Dados carregados para EDA: (103887, 18)
+2026-06-22 20:10:52,168 - INFO - Gerando gráfico 1: boxplot de atraso por estado
+2026-06-22 20:10:52,627 - INFO - Gerando gráfico 2: ticket médio por categoria
+2026-06-22 20:10:53,188 - INFO - Gerando gráfico 3: atraso vs avaliação
+2026-06-22 20:10:53,545 - INFO - Gerando gráfico 4: heatmap de correlação
+2026-06-22 20:10:53,850 - INFO - Gerando gráfico 5: evolução mensal (Plotly)
+2026-06-22 20:10:58,865 - INFO - Etapa 3 concluída com sucesso
+2026-06-22 20:10:59,298 - INFO - eda.py concluída
+2026-06-22 20:10:59,299 - INFO - Iniciando modelos.py
+2026-06-22 20:11:01,487 - INFO - Etapa 4 iniciada: modelagem
+2026-06-22 20:11:02,053 - INFO - Dados carregados para modelagem: (100755, 18)
+2026-06-22 20:11:02,053 - INFO - Modelo 1: classificação de atraso (RandomForest + XGBoost)
+2026-06-22 20:11:04,270 - INFO - SMOTE aplicado: 80604 \u2192 150348 amostras de treino
+2026-06-22 20:11:07,369 - INFO - RandomForest ROC AUC: 0.6117
+2026-06-22 20:11:07,896 - INFO - XGBoost ROC AUC: 0.5539
+2026-06-22 20:11:08,158 - INFO - Melhor modelo de classificação: RandomForest
+2026-06-22 20:11:08,164 - INFO - Modelo 2: regressão linear do valor de pagamento
+2026-06-22 20:11:08,322 - INFO - Regressão — MAE: 97.63, RMSE: 216.64, R²: 0.1072
+2026-06-22 20:11:08,531 - INFO - Etapa 4 concluída com sucesso
+2026-06-22 20:11:08,877 - INFO - modelos.py concluída
+2026-06-22 20:11:08,878 - INFO - Iniciando avaliacao.py
+2026-06-22 20:11:10,766 - INFO - Etapa 5 iniciada: avaliação dos modelos
+2026-06-22 20:11:11,328 - INFO - Avaliando modelo de classificação
+2026-06-22 20:11:12,233 - INFO - Avaliação classificação — AUC: 0.6117
+2026-06-22 20:11:12,233 - INFO - Avaliando modelo de regressão
+2026-06-22 20:11:12,516 - INFO - Avaliação regressão — MAE: 97.63, R²: 0.1072
+2026-06-22 20:11:12,516 - INFO - Etapa 5 concluída com sucesso
+2026-06-22 20:11:12,862 - INFO - avaliacao.py concluída
+2026-06-22 20:11:12,863 - INFO - Iniciando relatorio.py
+2026-06-22 20:11:13,411 - INFO - Etapa 6 iniciada: geração do relatório final
+2026-06-22 20:11:14,029 - INFO - Relatório salvo em output\relatorio_final.csv
+2026-06-22 20:11:14,034 - INFO - Etapa 6 concluída com sucesso
+2026-06-22 20:11:14,204 - INFO - relatorio.py concluída
+2026-06-22 20:19:48,031 - INFO - Iniciando coleta.py
+2026-06-22 20:19:48,932 - INFO - Iniciando o processo de coleta de dados
+2026-06-22 20:19:48,933 - INFO - Conexão com o banco de dados {caminho_banco} estabelecida
+2026-06-22 20:19:48,933 - INFO - Carregando dados do arquivo data\olist_customers_dataset.csv
+2026-06-22 20:19:49,298 - INFO - Dados carregados com sucesso na tabela clientes, total de 99441 registros
+2026-06-22 20:19:49,302 - INFO - Carregando dados do arquivo data\olist_orders_dataset.csv
+2026-06-22 20:19:49,938 - INFO - Dados carregados com sucesso na tabela pedidos, total de 99441 registros
+2026-06-22 20:19:49,948 - INFO - Carregando dados do arquivo data\olist_order_items_dataset.csv
+2026-06-22 20:19:50,432 - INFO - Dados carregados com sucesso na tabela itens_pedido, total de 112650 registros
+2026-06-22 20:19:50,437 - INFO - Carregando dados do arquivo data\olist_products_dataset.csv
+2026-06-22 20:19:50,592 - INFO - Dados carregados com sucesso na tabela produtos, total de 32951 registros
+2026-06-22 20:19:50,593 - INFO - Carregando dados do arquivo data\olist_sellers_dataset.csv
+2026-06-22 20:19:50,638 - INFO - Dados carregados com sucesso na tabela vendedores, total de 3095 registros
+2026-06-22 20:19:50,638 - INFO - Carregando dados do arquivo data\olist_order_payments_dataset.csv
+2026-06-22 20:19:50,937 - INFO - Dados carregados com sucesso na tabela pagamentos, total de 103886 registros
+2026-06-22 20:19:50,939 - INFO - Carregando dados do arquivo data\olist_order_reviews_dataset.csv
+2026-06-22 20:19:51,526 - INFO - Dados carregados com sucesso na tabela avaliacoes, total de 99224 registros
+2026-06-22 20:19:51,535 - INFO - Carregando dados do arquivo data\product_category_name_translation.csv
+2026-06-22 20:19:51,569 - INFO - Dados carregados com sucesso na tabela categorias_traducao, total de 71 registros
+2026-06-22 20:19:51,982 - INFO - API IBGE: 27 estados carregados
+2026-06-22 20:19:52,054 - INFO - Processo de coleta de dados concluído com sucesso
+2026-06-22 20:19:52,148 - INFO - coleta.py concluída
+2026-06-22 20:19:52,148 - INFO - Iniciando limpeza.py
+2026-06-22 20:19:52,672 - INFO - Etapa 2 iniciada: limpeza e preparação dos dados
+2026-06-22 20:19:55,155 - INFO - DataFrame carregado: 103887 linhas, 13 colunas
+2026-06-22 20:19:55,241 - INFO - Passo 1: tratando valores nulos
+2026-06-22 20:19:55,244 - INFO -   payment_installments: nulos preenchidos com mediana (1.00)
+2026-06-22 20:19:55,246 - INFO -   payment_value: nulos preenchidos com mediana (100.00)
+2026-06-22 20:19:55,261 - INFO - Tratamento dos tipos de dados
+2026-06-22 20:19:55,528 - INFO - Tipos convertidos: datas \u2192 datetime, categorias \u2192 category
+2026-06-22 20:19:55,528 - INFO - Tratamento das features derivadas
+2026-06-22 20:19:55,539 - INFO - Features criadas: dias_para_entrega, dias_atraso, atrasou, pagamento_normalizado, pagamento_log
+2026-06-22 20:19:55,562 - INFO - Taxa de atraso: 6.5%
+2026-06-22 20:19:56,759 - INFO - Tabela "pedidos_limpos" salva: 103887 linhas
+2026-06-22 20:19:56,760 - INFO - Etapa 2 concluída com sucesso
+2026-06-22 20:19:56,872 - INFO - limpeza.py concluída
+2026-06-22 20:19:56,873 - INFO - Iniciando eda.py
+2026-06-22 20:19:58,774 - INFO - Etapa 3 iniciada: análise exploratória de dados
+2026-06-22 20:19:59,237 - INFO - Dados carregados para EDA: (103887, 18)
+2026-06-22 20:19:59,325 - INFO - Gerando gráfico 1: boxplot de atraso por estado
+2026-06-22 20:19:59,781 - INFO - Gerando gráfico 2: ticket médio por categoria
+2026-06-22 20:20:00,343 - INFO - Gerando gráfico 3: atraso vs avaliação
+2026-06-22 20:20:00,696 - INFO - Gerando gráfico 4: heatmap de correlação
+2026-06-22 20:20:00,987 - INFO - Gerando gráfico 5: evolução mensal (Plotly)
+2026-06-22 20:20:02,677 - INFO - Etapa 3 concluída com sucesso
+2026-06-22 20:20:03,099 - INFO - eda.py concluída
+2026-06-22 20:20:03,099 - INFO - Iniciando modelos.py
+2026-06-22 20:20:05,269 - INFO - Etapa 4 iniciada: modelagem
+2026-06-22 20:20:05,836 - INFO - Dados carregados para modelagem: (100755, 18)
+2026-06-22 20:20:05,836 - INFO - Modelo 1: classificação de atraso (RandomForest + XGBoost)
+2026-06-22 20:20:07,618 - INFO - SMOTE aplicado: 80604 \u2192 150348 amostras de treino
+2026-06-22 20:20:10,721 - INFO - RandomForest ROC AUC: 0.6117
+2026-06-22 20:20:11,240 - INFO - XGBoost ROC AUC: 0.5539
+2026-06-22 20:20:11,500 - INFO - Melhor modelo de classificação: RandomForest
+2026-06-22 20:20:11,505 - INFO - Modelo 2: regressão linear do valor de pagamento
+2026-06-22 20:20:11,682 - INFO - Regressão — MAE: 97.63, RMSE: 216.64, R²: 0.1072
+2026-06-22 20:20:11,913 - INFO - Etapa 4 concluída com sucesso
+2026-06-22 20:20:12,294 - INFO - modelos.py concluída
+2026-06-22 20:20:12,294 - INFO - Iniciando avaliacao.py
+2026-06-22 20:20:14,227 - INFO - Etapa 5 iniciada: avaliação dos modelos
+2026-06-22 20:20:14,801 - INFO - Avaliando modelo de classificação
+2026-06-22 20:20:15,736 - INFO - Avaliação classificação — AUC: 0.6117
+2026-06-22 20:20:15,736 - INFO - Avaliando modelo de regressão
+2026-06-22 20:20:16,021 - INFO - Avaliação regressão — MAE: 97.63, R²: 0.1072
+2026-06-22 20:20:16,022 - INFO - Etapa 5 concluída com sucesso
+2026-06-22 20:20:16,372 - INFO - avaliacao.py concluída
+2026-06-22 20:20:16,373 - INFO - Iniciando relatorio.py
+2026-06-22 20:20:16,913 - INFO - Etapa 6 iniciada: geração do relatório final
+2026-06-22 20:20:17,534 - INFO - Relatório salvo em output\relatorio_final.csv
+2026-06-22 20:20:17,539 - INFO - Etapa 6 concluída com sucesso
+2026-06-22 20:20:17,707 - INFO - relatorio.py concluída
+2026-06-22 20:21:42,659 - INFO - Etapa 3 iniciada: análise exploratória de dados
+2026-06-22 20:21:43,120 - INFO - Dados carregados para EDA: (103887, 18)
+2026-06-22 20:21:43,196 - INFO - Gerando gráfico 1: boxplot de atraso por estado
+2026-06-22 20:21:43,678 - INFO - Gerando gráfico 2: ticket médio por categoria
+2026-06-22 20:21:44,220 - INFO - Gerando gráfico 3: atraso vs avaliação
+2026-06-22 20:21:44,551 - INFO - Gerando gráfico 4: heatmap de correlação
+2026-06-22 20:21:44,825 - INFO - Gerando gráfico 5: evolução mensal (Plotly)
+2026-06-22 20:21:46,155 - INFO - Etapa 3 concluída com sucesso
+2026-06-22 20:29:19,557 - INFO - Iniciando coleta.py
+2026-06-22 20:29:20,301 - INFO - Iniciando o processo de coleta de dados
+2026-06-22 20:29:20,301 - INFO - Conexão com o banco de dados {caminho_banco} estabelecida
+2026-06-22 20:29:20,302 - INFO - Carregando dados do arquivo data\olist_customers_dataset.csv
+2026-06-22 20:29:20,679 - INFO - Dados carregados com sucesso na tabela clientes, total de 99441 registros
+2026-06-22 20:29:20,683 - INFO - Carregando dados do arquivo data\olist_orders_dataset.csv
+2026-06-22 20:29:21,299 - INFO - Dados carregados com sucesso na tabela pedidos, total de 99441 registros
+2026-06-22 20:29:21,309 - INFO - Carregando dados do arquivo data\olist_order_items_dataset.csv
+2026-06-22 20:29:21,809 - INFO - Dados carregados com sucesso na tabela itens_pedido, total de 112650 registros
+2026-06-22 20:29:21,814 - INFO - Carregando dados do arquivo data\olist_products_dataset.csv
+2026-06-22 20:29:21,957 - INFO - Dados carregados com sucesso na tabela produtos, total de 32951 registros
+2026-06-22 20:29:21,958 - INFO - Carregando dados do arquivo data\olist_sellers_dataset.csv
+2026-06-22 20:29:22,004 - INFO - Dados carregados com sucesso na tabela vendedores, total de 3095 registros
+2026-06-22 20:29:22,004 - INFO - Carregando dados do arquivo data\olist_order_payments_dataset.csv
+2026-06-22 20:29:22,283 - INFO - Dados carregados com sucesso na tabela pagamentos, total de 103886 registros
+2026-06-22 20:29:22,286 - INFO - Carregando dados do arquivo data\olist_order_reviews_dataset.csv
+2026-06-22 20:29:22,846 - INFO - Dados carregados com sucesso na tabela avaliacoes, total de 99224 registros
+2026-06-22 20:29:22,854 - INFO - Carregando dados do arquivo data\product_category_name_translation.csv
+2026-06-22 20:29:22,879 - INFO - Dados carregados com sucesso na tabela categorias_traducao, total de 71 registros
+2026-06-22 20:29:23,298 - INFO - API IBGE: 27 estados carregados
+2026-06-22 20:29:23,349 - INFO - Processo de coleta de dados concluído com sucesso
+2026-06-22 20:29:23,449 - INFO - coleta.py concluída
+2026-06-22 20:29:23,449 - INFO - Iniciando limpeza.py
+2026-06-22 20:29:23,938 - INFO - Etapa 2 iniciada: limpeza e preparação dos dados
+2026-06-22 20:29:26,040 - INFO - DataFrame carregado: 103887 linhas, 13 colunas
+2026-06-22 20:29:26,123 - INFO - Passo 1: tratando valores nulos
+2026-06-22 20:29:26,126 - INFO -   payment_installments: nulos preenchidos com mediana (1.00)
+2026-06-22 20:29:26,128 - INFO -   payment_value: nulos preenchidos com mediana (100.00)
+2026-06-22 20:29:26,141 - INFO - Tratamento dos tipos de dados
+2026-06-22 20:29:26,414 - INFO - Tipos convertidos: datas \u2192 datetime, categorias \u2192 category
+2026-06-22 20:29:26,415 - INFO - Tratamento das features derivadas
+2026-06-22 20:29:26,426 - INFO - Features criadas: dias_para_entrega, dias_atraso, atrasou, pagamento_normalizado, pagamento_log
+2026-06-22 20:29:26,449 - INFO - Taxa de atraso: 6.5%
+2026-06-22 20:29:27,591 - INFO - Tabela "pedidos_limpos" salva: 103887 linhas
+2026-06-22 20:29:27,592 - INFO - Etapa 2 concluída com sucesso
+2026-06-22 20:29:27,699 - INFO - limpeza.py concluída
+2026-06-22 20:29:27,699 - INFO - Iniciando eda.py
+2026-06-22 20:29:29,482 - INFO - Etapa 3 iniciada: análise exploratória de dados
+2026-06-22 20:29:29,976 - INFO - Dados carregados para EDA: (103887, 18)
+2026-06-22 20:29:30,055 - INFO - Gerando gráfico 1: boxplot de atraso por estado
+2026-06-22 20:29:30,544 - INFO - Gerando gráfico 2: ticket médio por categoria
+2026-06-22 20:29:31,099 - INFO - Gerando gráfico 3: atraso vs avaliação
+2026-06-22 20:29:31,441 - INFO - Gerando gráfico 4: heatmap de correlação
+2026-06-22 20:29:31,707 - INFO - Gerando gráfico 5: evolução mensal (Plotly)
+2026-06-22 20:29:33,056 - INFO - Etapa 3 concluída com sucesso
+2026-06-22 20:29:33,465 - INFO - eda.py concluída
+2026-06-22 20:29:33,466 - INFO - Iniciando modelos.py
+2026-06-22 20:29:35,435 - INFO - Etapa 4 iniciada: modelagem
+2026-06-22 20:29:35,984 - INFO - Dados carregados para modelagem: (100755, 18)
+2026-06-22 20:29:35,984 - INFO - Modelo 1: classificação de atraso (RandomForest + XGBoost)
+2026-06-22 20:29:37,755 - INFO - SMOTE aplicado: 80604 \u2192 150348 amostras de treino
+2026-06-22 20:29:40,542 - INFO - RandomForest ROC AUC: 0.6117
+2026-06-22 20:29:40,996 - INFO - XGBoost ROC AUC: 0.5539
+2026-06-22 20:29:41,279 - INFO - Melhor modelo de classificação: RandomForest
+2026-06-22 20:29:41,289 - INFO - Modelo 2: regressão linear do valor de pagamento
+2026-06-22 20:29:41,461 - INFO - Regressão — MAE: 97.63, RMSE: 216.64, R²: 0.1072
+2026-06-22 20:29:41,682 - INFO - Etapa 4 concluída com sucesso
+2026-06-22 20:29:42,031 - INFO - modelos.py concluída
+2026-06-22 20:29:42,031 - INFO - Iniciando avaliacao.py
+2026-06-22 20:29:43,858 - INFO - Etapa 5 iniciada: avaliação dos modelos
+2026-06-22 20:29:44,406 - INFO - Avaliando modelo de classificação
+2026-06-22 20:29:45,548 - INFO - Avaliação classificação — AUC: 0.6117
+2026-06-22 20:29:45,548 - INFO - Avaliando modelo de regressão
+2026-06-22 20:29:45,865 - INFO - Avaliação regressão — MAE: 97.63, R²: 0.1072
+2026-06-22 20:29:45,866 - INFO - Etapa 5 concluída com sucesso
+2026-06-22 20:29:46,221 - INFO - avaliacao.py concluída
+2026-06-22 20:29:46,221 - INFO - Iniciando relatorio.py
+2026-06-22 20:29:46,770 - INFO - Etapa 6 iniciada: geração do relatório final
+2026-06-22 20:29:47,339 - INFO - Relatório salvo em output\relatorio_final.csv
+2026-06-22 20:29:47,344 - INFO - Etapa 6 concluída com sucesso
+2026-06-22 20:29:47,513 - INFO - relatorio.py concluída
